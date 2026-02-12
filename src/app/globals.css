@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #050506;
+  --color-foreground: #e5e7eb;
+  --color-card: #0f1012;
+  --color-card-dark: #0c0d0f;
+  --font-sans: 'Inter', 'Microsoft YaHei', sans-serif;
+}
+
+@layer base {
+  body {
+    background: #050506;
+    color: #e5e7eb;
+    font-family: 'Inter', 'Microsoft YaHei', sans-serif;
+  }
+}
+
+@layer components {
+  /* Header bar (index) */
+  .header-bar {
+    position: fixed; top: 0; left: 0; width: 100%; height: 90px; z-index: 50;
+    background: linear-gradient(to bottom, rgba(5,5,6,1) 60%, rgba(5,5,6,0));
+    display: flex; align-items: center; padding: 0 40px; justify-content: space-between;
+  }
+
+  .event-name { font-size: 1.5rem; font-weight: 900; color: #fbbf24; letter-spacing: 0.1em; }
+
+  .data-tools { display: flex; align-items: center; gap: 12px; }
+  .btn-data {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+    padding: 6px 16px; border-radius: 6px; font-size: 12px; font-weight: 800;
+    color: #9ca3af; transition: all 0.3s; cursor: pointer;
+  }
+  .btn-data:hover { background: rgba(251, 191, 36, 0.1); color: #fbbf24; border-color: #fbbf24; }
+
+  /* Portal cards (index) */
+  .portal-container { display: flex; height: 100vh; width: 100vw; }
+  .portal-card {
+    flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); overflow: hidden;
+    border-right: 1px solid rgba(255,255,255,0.05);
+  }
+  .portal-card:hover { flex: 1.6; background: rgba(255,255,255,0.02); }
+  .portal-card:hover .portal-bg-text { opacity: 0.08; transform: scale(1.1); }
+  .portal-card:hover .portal-line { height: 100%; }
+
+  .portal-bg-text {
+    position: absolute; font-size: 15vw; font-weight: 900; color: white; opacity: 0.02;
+    pointer-events: none; transition: all 0.8s; white-space: nowrap;
+  }
+
+  .portal-content { position: relative; z-index: 10; text-align: center; }
+  .portal-title { font-size: 4rem; font-weight: 900; letter-spacing: 0.1em; }
+  .portal-line {
+    position: absolute; bottom: 0; left: 0; width: 5px; height: 0;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Date picker */
+  input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+
+  /* Draft page */
+  .team-card.active {
+    border: 2px solid #fbbf24; background: rgba(251, 191, 36, 0.08);
+    box-shadow: 0 0 50px rgba(251, 191, 36, 0.3);
+  }
+  .pos-node {
+    width: 28px; height: 22px; display: flex; align-items: center; justify-content: center;
+    border-radius: 4px; font-size: 14px; font-weight: 900;
+  }
+  .pos-off { color: #374151; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); }
+  .pos-main { color: #fbbf24; background: rgba(251, 191, 36, 0.2); border: 1px solid #fbbf24; }
+  .pos-sub { color: #d1d5db; border: 1px solid #4b5563; background: rgba(255,255,255,0.05); }
+
+  .stats-slot {
+    background: #0f1012; border-radius: 12px; width: 75px; height: 85px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.08); flex-shrink: 0;
+  }
+  .slot-grid { display: grid; grid-template-columns: 1.8fr 1.2fr 0.4fr 1.2fr; width: 100%; align-items: center; gap: 3px; }
+  .stat-label { font-size: 9px; color: #6b7280; font-weight: 900; white-space: nowrap; }
+  .stat-value { font-size: 12px; font-family: monospace; font-weight: 900; color: #fbbf24; white-space: nowrap; }
+  .id-text { word-break: break-all; line-height: 1.2; white-space: nowrap; }
+  .modal {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);
+  }
+  .history-watermark {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 15vw; font-weight: 900; color: rgba(255,255,255,0.03); pointer-events: none; z-index: 0;
+  }
+
+  /* Stats page */
+  .active-text { color: #fbbf24 !important; text-shadow: 0 0 15px rgba(251, 191, 36, 0.8); font-weight: 900; }
+  .finished-text { color: #4b5563 !important; text-shadow: none; opacity: 0.4; }
+
+  .bracket-card {
+    width: 190px; background: #0c0d0f; border: 1px solid #1f2937; padding: 12px;
+    border-radius: 12px; transition: all 0.3s; cursor: pointer; position: relative;
+  }
+  .bracket-card:hover { border-color: #374151; }
+  .bracket-connector { height: 2px; background: #1f2937; flex-grow: 1; min-width: 20px; }
+
+  .stat-input {
+    background: transparent; border-bottom: 1px solid #374151; width: 75px;
+    text-align: center; color: #fff; font-size: 13px; outline: none; transition: border-color 0.2s;
+  }
+  .stat-input:focus { border-color: #fbbf24; }
+  .player-row { height: 52px; border-bottom: 1px solid rgba(255,255,255,0.02); }
+
+  .mvp-btn {
+    font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #1f2937;
+    color: #4b5563; margin-left: 8px; transition: all 0.2s; cursor: pointer; border: none;
+  }
+  .mvp-btn.active { background: #fbbf24; color: #000; box-shadow: 0 0 10px rgba(251, 191, 36, 0.5); font-weight: 900; }
+
+  .game-switcher {
+    display: flex; flex-direction: column; gap: 10px; align-items: center;
+    justify-content: center; width: 60px;
+  }
+  .game-btn {
+    width: 42px; height: 42px; border-radius: 10px; background: #1f2937; color: #666;
+    font-weight: 900; font-size: 12px; transition: all 0.2s; border: none; cursor: pointer;
+  }
+  .game-btn.active-game { background: #fbbf24; color: #000; box-shadow: 0 0 20px rgba(251, 191, 36, 0.4); }
+
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+    display: flex; align-items: center; justify-content: center; z-index: 100;
+  }
+  .modal-content {
+    background: #0c0d0f; padding: 40px; border-radius: 2rem;
+    border: 1px solid #1f2937; width: 500px;
+  }
+  .setup-select {
+    background: #1f2937; color: white; padding: 10px; border-radius: 8px;
+    width: 100%; outline: none; margin-bottom: 12px; border: 1px solid #374151;
+  }
+}
